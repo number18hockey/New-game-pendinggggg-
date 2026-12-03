@@ -10,9 +10,15 @@
   --good: #7dff8a;
   --bad: #ff6a5a;
   --font: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
+
+/* Keep clear of notches and system bars: main.js fits the stage inside this padding. */
+html {
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
 
 html, body {
   margin: 0;

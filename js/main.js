@@ -21,9 +21,13 @@
     let fit = 1, lastScale = 0, resizeTimer = 0;
 
     function layout() {
-      const w = window.innerWidth || 1, h = window.innerHeight || 1;
+      /* Fit inside the padding on the root element: that padding is what keeps notches and system bars clear. */
+      const cs = window.getComputedStyle(document.documentElement);
+      const pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
+      const pt = parseFloat(cs.paddingTop) || 0, pb = parseFloat(cs.paddingBottom) || 0;
+      const w = Math.max(1, (window.innerWidth || 1) - pl - pr), h = Math.max(1, (window.innerHeight || 1) - pt - pb);
       fit = Math.min(w / C.W, h / C.H);
-      const ox = Math.round((w - C.W * fit) / 2), oy = Math.round((h - C.H * fit) / 2);
+      const ox = Math.round(pl + (w - C.W * fit) / 2), oy = Math.round(pt + (h - C.H * fit) / 2);
       stage.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + fit + ')';
     }
 
